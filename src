@@ -1,1 +1,1753 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chợ Điện Tử Cũ – Xã Liên Hương, Tỉnh Lâm Đồng</title>
+    <!-- Tải Tailwind CSS qua CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Cấu hình Tailwind mở rộng bảng màu chủ đạo theo đồ án -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#163859',
+                            900: '#0f2942',
+                            950: '#091a2b',
+                        },
+                        mint: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Tùy chỉnh thanh cuộn mượt và hiệu ứng chuyển cảnh nhẹ */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #f8fafc;
+            color: #0f2942;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-mint-500 selection:text-white">
+
+    <!-- ================= THANH ĐIỀU HƯỚNG (HEADER) ================= -->
+    <header class="bg-navy-900 text-white sticky top-0 z-40 shadow-md border-b border-navy-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+                <!-- Logo & Tên dự án -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
+                    <div class="w-10 h-10 rounded-xl bg-mint-500 flex items-center justify-center text-white shadow-sm shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="font-bold text-base sm:text-lg leading-tight tracking-tight flex items-center gap-2">
+                            <span>Chợ Điện Tử Cũ</span>
+                            <span class="hidden sm:inline-block text-[11px] font-semibold bg-mint-500/20 text-mint-100 border border-mint-500/40 px-2 py-0.5 rounded-full">Liên Hương</span>
+                        </div>
+                        <p class="text-[11px] text-slate-300">Xã Liên Hương, Tỉnh Lâm Đồng</p>
+                    </div>
+                </div>
+
+                <!-- Bộ chuyển đổi nhanh vai trò trải nghiệm (Demo 3 tác nhân Use Case) -->
+                <div class="flex items-center gap-2 bg-navy-950/80 px-3 py-1.5 rounded-xl border border-navy-800 order-3 lg:order-2 w-full lg:w-auto justify-between lg:justify-start">
+                    <span class="text-xs text-slate-300 font-medium whitespace-nowrap flex items-center gap-1">
+                        <svg class="w-3.5 h-3.5 text-mint-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>
+                        Vai trò Demo:
+                    </span>
+                    <select id="roleSwitcher" onchange="switchRole(this.value)" class="bg-navy-800 text-white text-xs font-semibold rounded-lg px-2.5 py-1 border border-slate-600 focus:outline-none focus:border-mint-500 cursor-pointer">
+                        <option value="guest">Khách truy cập (Chưa đăng nhập)</option>
+                        <option value="member" selected>Thành viên (Trần Minh Khoa - Subscriber)</option>
+                        <option value="admin">Quản trị viên (Đỗ Thị Thanh Hằng - Admin)</option>
+                    </select>
+                </div>
+
+                <!-- Menu điều hướng chính -->
+                <nav class="flex items-center gap-1 sm:gap-2 order-2 lg:order-3 overflow-x-auto max-w-full pb-1 sm:pb-0">
+                    <button onclick="navigateTo('home')" data-nav="home" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition whitespace-nowrap">
+                        Trang chủ
+                    </button>
+                    <button onclick="navigateTo('listings')" data-nav="listings" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition whitespace-nowrap">
+                        Danh sách tin
+                    </button><button onclick="navigateTo('submit')" data-nav="submit" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-mint-500 hover:bg-mint-600 text-white shadow-sm transition whitespace-nowrap flex items-center gap-1">
+                        <span>+ Đăng tin</span>
+                    </button>
+                    <button id="navMyListings" onclick="navigateTo('my-listings')" data-nav="my-listings" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition whitespace-nowrap">
+                        Tin của tôi
+                    </button>
+                    <button id="navAdmin" onclick="navigateTo('admin')" data-nav="admin" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition whitespace-nowrap flex items-center gap-1.5">
+                        <span>Quản trị viên</span>
+                        <span id="pendingBadge" class="hidden bg-amber-500 text-navy-950 text-[10px] font-bold px-1.5 py-0.2 rounded-full">0</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= THÔNG BÁO HỆ THỐNG (TOAST MESSAGE) ================= -->
+    <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- ================= NỘI DUNG CHÍNH (SPA VIEWS) ================= -->
+    <main class="flex-grow">
+
+        <!-- ==================== VIEW 1: TRANG CHỦ ==================== -->
+        <section id="view-home" class="fade-in">
+            <!-- Hero Banner -->
+            <div class="bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950 text-white py-10 sm:py-14 px-4 border-b border-navy-800">
+                <div class="max-w-5xl mx-auto text-center">
+                    <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/15 rounded-full px-3.5 py-1 text-xs font-medium text-mint-100 mb-4">
+                        <span class="w-2 h-2 rounded-full bg-mint-500 animate-pulse"></span>
+                        Cộng đồng trao đổi đồ công nghệ cũ – Xã Liên Hương (NQ 1671/NQ-UBTVQH15)
+                    </div>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3 leading-snug">
+                        Mua Bán & Trao Đổi Thiết Bị Điện Tử Cũ<br class="hidden sm:inline"> Tại Xã Liên Hương, Tỉnh Lâm Đồng
+                    </h1>
+                    <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto mb-7">
+                        Kết nối trực tiếp người mua và người bán tại Thị trấn Liên Hương, Bình Thạnh, Phước Thể, Phú Lạc. Tin đăng chuẩn hóa, kiểm duyệt minh bạch, xem hàng trực tiếp an toàn.
+                    </p>
+
+                    <!-- Thanh tìm kiếm nhanh trên Banner --><form onsubmit="handleQuickSearch(event)" class="bg-white p-2 rounded-2xl shadow-xl max-w-3xl mx-auto flex flex-col sm:flex-row gap-2">
+                        <div class="flex-grow flex items-center px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 focus-within:border-mint-500 focus-within:bg-white transition">
+                            <svg class="w-5 h-5 text-slate-400 mr-2 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                            <input type="text" id="homeSearchInput" placeholder="Tìm điện thoại, laptop Dell, iPad, màn hình..." class="w-full bg-transparent text-navy-900 text-sm focus:outline-none placeholder-slate-400">
+                        </div>
+                        <select id="homeCategorySelect" class="sm:w-48 px-3 py-2.5 bg-slate-50 text-navy-900 text-sm font-medium rounded-xl border border-slate-200 focus:outline-none focus:border-mint-500 cursor-pointer">
+                            <option value="">Tất cả danh mục</option>
+                            <option value="Điện thoại">Điện thoại</option>
+                            <option value="Laptop">Laptop</option>
+                            <option value="Máy tính để bàn">Máy tính để bàn</option>
+                            <option value="Máy tính bảng">Máy tính bảng</option>
+                            <option value="Màn hình">Màn hình</option>
+                            <option value="Phụ kiện">Phụ kiện</option>
+                        </select>
+                        <button type="submit" class="bg-mint-500 hover:bg-mint-600 text-white font-semibold text-sm px-6 py-2.5 rounded-xl shadow-sm transition cursor-pointer shrink-0">
+                            Tìm kiếm
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Khối 6 Danh mục sản phẩm (Taxonomy ds_category) -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-navy-900">Danh mục sản phẩm</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Phân loại theo chuẩn taxonomy <code class="bg-slate-200/70 px-1.5 py-0.5 rounded text-navy-900">ds_category</code></p>
+                    </div>
+                    <button onclick="navigateTo('listings')" class="text-xs sm:text-sm font-semibold text-mint-600 hover:text-mint-700 flex items-center gap-1 cursor-pointer">
+                        <span>Xem tất cả</span><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+                <div id="homeCategoryGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+                    <!-- Render động bằng JS -->
+                </div>
+            </div>
+
+            <!-- Khối Tin mới đăng (8 tin mới nhất) -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-navy-900">Tin đăng mới nhất</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Các sản phẩm đã được quản trị viên kiểm duyệt và hiển thị công khai</p>
+                    </div>
+                    <button onclick="resetFiltersAndGo()" class="bg-white hover:bg-slate-50 text-navy-900 border border-slate-200 font-semibold text-xs sm:text-sm px-4 py-2 rounded-xl shadow-sm transition cursor-pointer">
+                        Xem toàn bộ <span id="totalPublishedCount">28</span> tin đăng →
+                    </button>
+                </div>
+                <div id="homeLatestGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Render động bằng JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 2: DANH SÁCH & BỘ LỌC ==================== -->
+        <section id="view-listings" class="hidden fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="mb-6">
+                <h1 class="text-2xl font-bold text-navy-900">Danh sách sản phẩm điện tử cũ</h1>
+                <p class="text-sm text-slate-500 mt-1">Tìm kiếm theo từ khóa, lọc theo danh mục, khoảng giá và tình trạng sử dụng</p>
+            </div>
+
+            <!-- Form Bộ lọc (Mô phỏng tham số GET: s, cat, min, max, cond) -->
+            <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200 mb-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+                    <!-- Từ khóa -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Từ khóa (s)</label>
+                        <input type="text" id="filterKeyword" oninput="applyFilters(1)" placeholder="VD: iPhone, Dell, SSD..." class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-mint-500">
+                    </div>
+                    <!-- Danh mục -->
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Danh mục (cat)</label>
+                        <select id="filterCategory" onchange="applyFilters(1)" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-mint-500 cursor-pointer">
+                            <option value="">Tất cả danh mục</option>
+                            <option value="Điện thoại">Điện thoại</option>
+                            <option value="Laptop">Laptop</option>
+                            <option value="Máy tính để bàn">Máy tính để bàn</option>
+                            <option value="Máy tính bảng">Máy tính bảng</option>
+                            <option value="Màn hình">Màn hình</option>
+                            <option value="Phụ kiện">Phụ kiện</option>
+                        </select>
+                    </div>
+                    <!-- Giá từ -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Giá từ (VNĐ)</label>
+                        <input type="number" id="filterMinPrice" oninput="applyFilters(1)" min="0" step="100000" placeholder="VD: 1000000" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-mint-500">
+                    </div>
+                    <!-- Giá đến -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Giá đến (VNĐ)</label>
+                        <input type="number" id="filterMaxPrice" oninput="applyFilters(1)" min="0" step="100000" placeholder="VD: 6000000" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-mint-500">
+                    </div>
+                    <!-- Tình trạng -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Tình trạng (cond)</label>
+                        <select id="filterCondition" onchange="applyFilters(1)" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-mint-500 cursor-pointer">
+                            <option value="">Tất cả tình trạng</option>
+                            <option value="Tốt">Tốt</option>
+                            <option value="Khá">Khá</option>
+                            <option value="Cần sửa nhỏ">Cần sửa nhỏ</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mt-4 pt-3 border-t border-slate-100">
+                    <div class="text-xs text-slate-500">Hiển thị <strong id="filterResultCount" class="text-navy-900">0</strong> sản phẩm phù hợp (12 tin/trang)
+                    </div>
+                    <button onclick="clearFilters()" class="text-xs font-semibold text-slate-600 hover:text-navy-900 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition cursor-pointer">
+                        Xóa bộ lọc
+                    </button>
+                </div>
+            </div>
+
+            <!-- Lưới kết quả 4 cột (Desktop) / 2 cột (Tablet) / 1 cột (Mobile) -->
+            <div id="listingsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Render động bằng JS -->
+            </div>
+
+            <!-- Thông báo rỗng (TC04) -->
+            <div id="emptyListingsState" class="hidden bg-white rounded-2xl border border-slate-200 p-12 text-center my-6">
+                <div class="w-14 h-14 bg-slate-100 text-slate-400 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <h3 class="text-base font-bold text-navy-900">Không tìm thấy tin phù hợp</h3>
+                <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">Không có sản phẩm nào khớp với từ khóa hoặc điều kiện lọc hiện tại. Vui lòng thử lại với từ khóa khác.</p>
+                <button onclick="clearFilters()" class="mt-4 bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold px-4 py-2 rounded-xl transition cursor-pointer">
+                    Đặt lại bộ lọc
+                </button>
+            </div>
+
+            <!-- Phân trang (Pagination - 12 tin/trang) -->
+            <div id="paginationControls" class="flex items-center justify-center gap-2 mt-8">
+                <!-- Render động bằng JS -->
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 3: ĐĂNG TIN / SỬA TIN (UC06) ==================== -->
+        <section id="view-submit" class="hidden fade-in max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Cảnh báo chưa đăng nhập (TC11) -->
+            <div id="submitGuestWarning" class="hidden bg-white rounded-2xl border border-amber-200 p-8 text-center shadow-sm">
+                <div class="w-14 h-14 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                </div><h2 class="text-xl font-bold text-navy-900">Yêu cầu đăng nhập thành viên</h2>
+                <p class="text-sm text-slate-600 mt-2 max-w-md mx-auto">
+                    Theo quy định kiểm duyệt của <strong>Chợ Điện Tử Cũ Liên Hương</strong>, chỉ thành viên đã đăng nhập mới có quyền đăng tin bán sản phẩm.
+                </p>
+                <button onclick="switchRole('member')" class="mt-5 bg-mint-500 hover:bg-mint-600 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm transition cursor-pointer">
+                    Chuyển sang vai trò Thành viên ngay
+                </button>
+            </div>
+
+            <!-- Biểu mẫu đăng tin / sửa tin -->
+            <div id="submitFormContainer" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+                    <div>
+                        <h1 id="submitFormTitle" class="text-xl sm:text-2xl font-bold text-navy-900">Đăng tin rao bán sản phẩm</h1>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">Tin mới gửi sẽ ở trạng thái <span class="font-semibold text-amber-600">Chờ duyệt (Pending)</span> trước khi hiển thị công khai.</p>
+                    </div>
+                    <span class="hidden sm:inline-block text-xs font-mono bg-slate-100 text-slate-600 px-2.5 py-1 rounded-lg">wp_nonce_verified</span>
+                </div>
+
+                <!-- Khu vực hiển thị lỗi validation (TC10) -->
+                <div id="formErrorBox" class="hidden bg-red-50 border border-red-200 text-red-700 rounded-xl p-4 mb-6 text-sm">
+                    <div class="font-bold mb-1 flex items-center gap-1.5">
+                        <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+                        <span>Vui lòng kiểm tra lại thông tin nhập:</span>
+                    </div>
+                    <ul id="formErrorList" class="list-disc list-inside space-y-0.5 text-xs sm:text-sm"></ul>
+                </div>
+
+                <form id="listingForm" onsubmit="handleListingSubmit(event)" class="space-y-5" novalidate>
+                    <input type="hidden" id="editListingId" value="">
+
+                    <!-- Tiêu đề tin -->
+                    <div>
+                        <label class="block text-sm font-semibold text-navy-900 mb-1.5">Tiêu đề tin đăng <span class="text-red-500">*</span></label>
+                        <input type="text" id="inputTitle" placeholder="VD: Laptop Dell Latitude 5420 Core i5 RAM 8GB" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-mint-500"></div>
+
+                    <!-- Danh mục & Tình trạng -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-navy-900 mb-1.5">Danh mục sản phẩm <span class="text-red-500">*</span></label>
+                            <select id="inputCategory" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-mint-500 cursor-pointer">
+                                <option value="Điện thoại">Điện thoại</option>
+                                <option value="Laptop">Laptop</option>
+                                <option value="Máy tính để bàn">Máy tính để bàn</option>
+                                <option value="Máy tính bảng">Máy tính bảng</option>
+                                <option value="Màn hình">Màn hình</option>
+                                <option value="Phụ kiện">Phụ kiện</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-navy-900 mb-1.5">Tình trạng thiết bị <span class="text-red-500">*</span></label>
+                            <select id="inputCondition" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-mint-500 cursor-pointer">
+                                <option value="Tốt">Tốt (Hoạt động hoàn hảo, ngoại hình đẹp)</option>
+                                <option value="Khá">Khá (Có trầy xước nhẹ theo thời gian)</option>
+                                <option value="Cần sửa nhỏ">Cần sửa nhỏ (Cần thay pin/linh kiện nhỏ)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Giá bán & Khu vực -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-navy-900 mb-1.5">Giá bán mong muốn (VNĐ) <span class="text-red-500">*</span></label>
+                            <input type="text" id="inputPrice" placeholder="VD: 4500000" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-mint-500">
+                            <p class="text-[11px] text-slate-400 mt-1">Nhập số nguyên lớn hơn 0 (không cần dấu chấm)</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-navy-900 mb-1.5">Khu vực giao dịch tại xã Liên Hương <span class="text-red-500">*</span></label><select id="inputArea" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-mint-500 cursor-pointer">
+                                <option value="Thị trấn Liên Hương (cũ), Xã Liên Hương">Thị trấn Liên Hương (cũ), Xã Liên Hương</option>
+                                <option value="Khu vực Bình Thạnh, Xã Liên Hương">Khu vực Bình Thạnh, Xã Liên Hương</option>
+                                <option value="Khu vực Phước Thể, Xã Liên Hương">Khu vực Phước Thể, Xã Liên Hương</option>
+                                <option value="Khu vực Phú Lạc, Xã Liên Hương">Khu vực Phú Lạc, Xã Liên Hương</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Cấu hình / Thông số -->
+                    <div>
+                        <label class="block text-sm font-semibold text-navy-900 mb-1.5">Cấu hình / Thông số kỹ thuật</label>
+                        <input type="text" id="inputSpecs" maxlength="255" placeholder="VD: Core i5-1135G7, RAM 8GB, SSD 256GB, màn 14 inch FHD" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-mint-500">
+                    </div>
+
+                    <!-- Mô tả chi tiết -->
+                    <div>
+                        <label class="block text-sm font-semibold text-navy-900 mb-1.5">Mô tả chi tiết tình trạng & phụ kiện kèm theo <span class="text-red-500">*</span></label>
+                        <textarea id="inputDescription" rows="3" placeholder="Mô tả trung thực ngoại hình, pin, phụ kiện đi kèm (sạc, cáp, hộp) hoặc lỗi đã biết..." class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-mint-500"></textarea>
+                    </div>
+
+                    <!-- Số điện thoại liên hệ -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-navy-900 mb-1.5">Tên người bán</label>
+                            <input type="text" id="inputSeller" value="Trần Minh Khoa" readonly class="w-full px-3.5 py-2.5 text-sm bg-slate-100 text-slate-600 border border-slate-200 rounded-xl cursor-not-allowed">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-navy-900 mb-1.5">Số điện thoại liên hệ <span class="text-red-500">*</span></label>
+                            <input type="text" id="inputPhone" placeholder="VD: 0912345678 (9-11 chữ số)" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-mint-500">
+                        </div></div>
+
+                    <!-- Tải ảnh sản phẩm (JPG, PNG, WebP <= 2MB) -->
+                    <div>
+                        <label class="block text-sm font-semibold text-navy-900 mb-1.5">Ảnh minh họa sản phẩm (JPG, PNG, WebP – Tối đa 2 MB)</label>
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 bg-slate-50 border border-dashed border-slate-300 rounded-xl">
+                            <input type="file" id="inputImage" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" onchange="handleImagePreview(event)" class="text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-navy-900 file:text-white hover:file:bg-navy-800 cursor-pointer">
+                            <div id="imagePreviewWrapper" class="hidden items-center gap-3">
+                                <img id="imagePreviewEl" src="" alt="Xem trước ảnh" class="w-16 h-16 object-cover rounded-lg border border-slate-200 shadow-sm">
+                                <button type="button" onclick="clearImageInput()" class="text-xs text-red-600 hover:underline cursor-pointer">Xóa ảnh</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nút hành động -->
+                    <div class="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-slate-100">
+                        <button type="button" onclick="cancelSubmitForm()" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
+                            Hủy bỏ
+                        </button>
+                        <button type="submit" id="submitFormBtn" class="px-6 py-2.5 rounded-xl text-sm font-semibold text-white bg-mint-500 hover:bg-mint-600 shadow-sm transition cursor-pointer">
+                            Gửi tin duyệt
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 4: TIN CỦA TÔI (UC07) ==================== -->
+        <section id="view-my-listings" class="hidden fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div>
+                    <h1 class="text-2xl font-bold text-navy-900">Tin đăng của tôi</h1>
+                    <p class="text-sm text-slate-500 mt-1">Quản lý trạng thái tin đăng của tài khoản <strong id="currentUserNameLabel" class="text-navy-900">Trần Minh Khoa</strong></p>
+                </div>
+                <button onclick="openCreateForm()" class="bg-mint-500 hover:bg-mint-600 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer">
+                    + Đăng tin mới</button>
+            </div>
+
+            <!-- Bảng quản lý tin cá nhân -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600 uppercase tracking-wider">
+                                <th class="py-3.5 px-4">Sản phẩm</th>
+                                <th class="py-3.5 px-4">Danh mục & Giá</th>
+                                <th class="py-3.5 px-4">Trạng thái duyệt</th>
+                                <th class="py-3.5 px-4">Tình trạng bán</th>
+                                <th class="py-3.5 px-4 text-right">Thao tác quản lý</th>
+                            </tr>
+                        </thead>
+                        <tbody id="myListingsTableBody" class="divide-y divide-slate-100 text-sm">
+                            <!-- Render động bằng JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="emptyMyListings" class="hidden p-10 text-center text-slate-500 text-sm">
+                    Bạn chưa có tin đăng nào. Nhấn <strong>"+ Đăng tin mới"</strong> để bắt đầu rao bán thiết bị cũ.
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 5: QUẢN TRỊ VIÊN (UC08 - UC10) ==================== -->
+        <section id="view-admin" class="hidden fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div>
+                    <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-mint-700 bg-mint-100 px-2.5 py-0.5 rounded-md mb-1">
+                        Khu vực Quản trị WordPress (wp-admin)
+                    </div>
+                    <h1 class="text-2xl font-bold text-navy-900">Kiểm duyệt tin & Quản lý dữ liệu mẫu</h1>
+                    <p class="text-sm text-slate-500 mt-0.5">Plugin <code class="bg-slate-200/70 px-1.5 py-0.5 rounded text-navy-900">usedshop-listings v1.0.0</code> • CSDL <code class="bg-slate-200/70 px-1.5 py-0.5 rounded text-navy-900">wp_usedshop</code></p>
+                </div>
+
+                <!-- Nút nhập lại 28 sản phẩm mẫu không trùng (TC18) -->
+                <button onclick="importSampleData()" class="bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-2 cursor-pointer"><svg class="w-4 h-4 text-mint-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                    <span>Nhập 28 sản phẩm mẫu (products.csv)</span>
+                </button>
+            </div>
+
+            <!-- Thẻ thống kê nhanh -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                    <p class="text-xs font-semibold text-slate-500">Tổng số tin (ds_listing)</p>
+                    <p id="statTotal" class="text-2xl font-extrabold text-navy-900 mt-1">28</p>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                    <p class="text-xs font-semibold text-slate-500">Đang hiển thị (publish)</p>
+                    <p id="statPublished" class="text-2xl font-extrabold text-mint-600 mt-1">28</p>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                    <p class="text-xs font-semibold text-slate-500">Chờ kiểm duyệt (pending)</p>
+                    <p id="statPending" class="text-2xl font-extrabold text-amber-500 mt-1">0</p>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                    <p class="text-xs font-semibold text-slate-500">Bản nháp / Từ chối (draft)</p>
+                    <p id="statDraft" class="text-2xl font-extrabold text-slate-500 mt-1">0</p>
+                </div>
+            </div>
+
+            <!-- Bộ lọc trạng thái trong Admin -->
+            <div class="flex flex-wrap items-center gap-2 mb-4">
+                <button onclick="setAdminFilter('all')" data-admin-filter="all" class="admin-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-navy-900 text-white cursor-pointer">Tất cả tin</button>
+                <button onclick="setAdminFilter('pending')" data-admin-filter="pending" class="admin-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 cursor-pointer">Chờ duyệt (Pending)</button>
+                <button onclick="setAdminFilter('publish')" data-admin-filter="publish" class="admin-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 cursor-pointer">Đã xuất bản (Publish)</button>
+                <button onclick="setAdminFilter('draft')" data-admin-filter="draft" class="admin-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 cursor-pointer">Từ chối / Nháp (Draft)</button>
+            </div><!-- Bảng kiểm duyệt Admin -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600 uppercase tracking-wider">
+                                <th class="py-3.5 px-4">Mã</th>
+                                <th class="py-3.5 px-4">Tên sản phẩm & Người đăng</th>
+                                <th class="py-3.5 px-4">Danh mục</th>
+                                <th class="py-3.5 px-4">Giá & Tình trạng</th>
+                                <th class="py-3.5 px-4">Trạng thái</th>
+                                <th class="py-3.5 px-4 text-right">Kiểm duyệt</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminTableBody" class="divide-y divide-slate-100 text-sm">
+                            <!-- Render động bằng JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= MODAL CHI TIẾT TIN ĐĂNG (UC03 & UC04) ================= -->
+    <div id="detailModal" class="hidden fixed inset-0 z-50 bg-navy-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto" onclick="closeDetailModalOnBackdrop(event)">
+        <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto fade-in" onclick="event.stopPropagation()">
+            <!-- Header Modal -->
+            <div class="flex items-center justify-between px-6 py-4 bg-slate-50 border-b border-slate-200">
+                <div class="flex items-center gap-2 text-xs text-slate-500">
+                    <span>Trang chủ</span>
+                    <span>›</span>
+                    <span id="modalCategoryBreadcrumb" class="font-semibold text-navy-900">Danh mục</span>
+                    <span>›</span>
+                    <span id="modalCodeBadge" class="font-mono bg-slate-200 text-navy-900 px-1.5 py-0.5 rounded">DT01</span>
+                </div>
+                <button onclick="closeDetailModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-navy-900 hover:bg-slate-200/70 transition cursor-pointer" aria-label="Đóng">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Body Modal -->
+            <div class="p-6 max-h-[82vh] overflow-y-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6"><!-- Cột trái: Ảnh minh họa sản phẩm -->
+                    <div id="modalImageContainer" class="bg-slate-100 rounded-2xl border border-slate-200 aspect-4/3 flex items-center justify-center overflow-hidden relative">
+                        <!-- Render SVG hoặc ảnh tải lên -->
+                    </div>
+
+                    <!-- Cột phải: Thông tin chính -->
+                    <div class="flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-2">
+                                <span id="modalSaleStatusBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-mint-100 text-mint-700">Đang bán</span>
+                                <span id="modalConditionBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">Tình trạng: Tốt</span>
+                            </div>
+                            <h2 id="modalTitle" class="text-xl font-bold text-navy-900 leading-snug">Tên sản phẩm</h2>
+                            <div id="modalPrice" class="text-2xl font-extrabold text-red-600 mt-2">0 ₫</div>
+
+                            <div class="mt-4 space-y-2 text-sm text-slate-600 border-t border-slate-100 pt-3">
+                                <div class="flex items-start gap-2">
+                                    <svg class="w-4 h-4 text-mint-600 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                    <span><strong>Khu vực:</strong> <span id="modalArea">Xã Liên Hương</span></span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <svg class="w-4 h-4 text-mint-600 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+                                    <span><strong>Cấu hình:</strong> <span id="modalSpecs">Thông số kỹ thuật</span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hộp thông tin liên hệ người bán (UC04) -->
+                        <div class="mt-5 bg-navy-900 text-white p-4 rounded-xl">
+                            <div class="text-xs text-slate-300 uppercase font-semibold tracking-wider mb-1">Thông tin liên hệ người bán</div><div class="flex items-center justify-between gap-2">
+                                <div>
+                                    <div id="modalSeller" class="font-bold text-base">Nguyễn Văn A</div>
+                                    <div id="modalPhone" class="text-mint-400 font-mono font-bold text-base mt-0.5">0901234567</div>
+                                </div>
+                                <button onclick="copySellerPhone()" class="bg-mint-500 hover:bg-mint-600 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer shrink-0">
+                                    Sao chép SĐT
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mô tả chi tiết -->
+                <div class="mt-6 pt-5 border-t border-slate-100">
+                    <h3 class="text-sm font-bold text-navy-900 uppercase tracking-wider mb-2">Mô tả chi tiết sản phẩm</h3>
+                    <p id="modalDescription" class="text-sm text-slate-600 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-100">
+                        Mô tả chi tiết...
+                    </p>
+                </div>
+
+                <!-- Lưu ý giao dịch an toàn tại xã Liên Hương -->
+                <div class="mt-4 bg-amber-50 border border-amber-200 rounded-xl p-3.5 flex items-start gap-3">
+                    <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                    <p class="text-xs sm:text-sm text-amber-900 font-medium">
+                        Lưu ý: Vui lòng hẹn gặp tại nơi công cộng ở xã Liên Hương và kiểm tra kỹ thiết bị trực tiếp trước khi thanh toán. Không chuyển tiền đặt cọc trước khi nhận hàng.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= CHÂN TRANG (FOOTER THÔNG TIN ĐỒ ÁN) ================= -->
+    <footer class="bg-navy-950 text-slate-300 border-t border-navy-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs sm:text-sm">
+                <div>
+                    <div class="font-bold text-white text-base mb-2">Chợ Điện Tử Cũ – Xã Liên Hương</div>
+                    <p class="text-slate-400 leading-relaxed">
+                        Hệ thống website rao vặt trao đổi, mua bán thiết bị điện tử đã qua sử dụng trong phạm vi xã Liên Hương, tỉnh Lâm Đồng. Phát triển trên nền tảng WordPress với plugin tùy chỉnh <code class="text-mint-400">usedshop-listings</code>.</p>
+                </div>
+                <div>
+                    <div class="font-bold text-white text-base mb-2">Thông tin Đồ án Cơ sở ngành</div>
+                    <ul class="space-y-1 text-slate-400">
+                        <li><strong class="text-slate-200">Sinh viên thực hiện:</strong> Đỗ Thị Thanh Hằng</li>
+                        <li><strong class="text-slate-200">MSSV:</strong> 170124203 • <strong class="text-slate-200">Lớp:</strong> DX24TT8016</li>
+                        <li><strong class="text-slate-200">Giảng viên hướng dẫn:</strong> Nguyễn Nhứt Lam</li>
+                        <li><strong class="text-slate-200">Đơn vị:</strong> Khoa CNTT – Trường Kỹ thuật & Công nghệ, ĐH Trà Vinh (2026)</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="font-bold text-white text-base mb-2">Quy định & Dữ liệu mẫu</div>
+                    <p class="text-slate-400 leading-relaxed">
+                        Bộ dữ liệu gồm 28 sản phẩm mẫu chuẩn hóa từ <code class="text-mint-400">src/data/products.csv</code>. Thông tin người bán và số điện thoại mang tính minh họa phục vụ kiểm thử học thuật.
+                    </p>
+                </div>
+            </div>
+            <div class="border-t border-navy-800 mt-6 pt-4 text-center text-xs text-slate-500">
+                © 2026 Đỗ Thị Thanh Hằng – Đại học Trà Vinh. Kho mã nguồn: csn-dx24tt8016-dothithanhhang-usedshop-wordpress.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= MÃ NGUỒN JAVASCRIPT XỬ LÝ LOGIC & DỮ LIỆU ================= -->
+    <script>
+        /**
+         * 1. BỘ DỮ LIỆU 28 SẢN PHẨM MẪU CHUẨN HÓA TỪ PHỤ LỤC B (products.csv)
+         * Gồm 6 danh mục: Điện thoại (5), Laptop (5), Máy tính để bàn (4), Máy tính bảng (4), Màn hình (5), Phụ kiện (5)
+         */
+        const INITIAL_PRODUCTS = [
+            // --- ĐIỆN THOẠI (5 sản phẩm) ---
+            {
+                id: 1, code: 'DT01', category: 'Điện thoại',
+                title: 'Samsung Galaxy A52 128GB',
+                specs: 'RAM 6GB, ROM 128GB, màn Super AMOLED 6.5 inch 90Hz, Snapdragon 720G',
+                condition: 'Khá', price: 3200000,
+                area: 'Thị trấn Liên Hương (cũ), Xã Liên Hương',
+                seller: 'Nguyễn Hoàng Nam', phone: '0914201881',
+                description: 'Máy dùng kỹ, mặt lưng có xước nhẹ do ốp lưng, màn hình sáng đẹp không ám ố. Pin còn cầm tốt cả ngày, kèm sạc nhanh 15W.',
+                postStatus: 'publish', saleStatus: 'available', author: 'Nguyễn Hoàng Nam', customImage: null
+            },
+            {
+                id: 2, code: 'DT02', category: 'Điện thoại',
+                title: 'iPhone 11 64GB Quốc tế',
+                specs: 'Chip A13 Bionic, 64GB, màn Liquid Retina 6.1 inch, Face ID nhạy',
+                condition: 'Tốt', price: 4500000,area: 'Khu vực Bình Thạnh, Xã Liên Hương',
+                seller: 'Lê Thị Mỹ Duyên', phone: '0983412009',
+                description: 'Máy nguyên zin chưa sửa chữa, ngoại hình đẹp 97%, pin 86%, mọi chức năng hoạt động ổn định. Bao test trực tiếp tại Liên Hương.',
+                postStatus: 'publish', saleStatus: 'available', author: 'Lê Thị Mỹ Duyên', customImage: null
+            },
+            {
+                id: 3, code: 'DT03', category: 'Điện thoại',
+                title: 'Xiaomi Redmi Note 11',
+                specs: 'RAM 4GB, ROM 128GB, màn AMOLED 6.43 inch FHD+, pin 5000mAh',
+                condition: 'Khá', price: 2100000,
+                area: 'Khu vực Phước Thể, Xã Liên Hương',
+                seller: 'Trần Minh Khoa', phone: '0908776543',
+                description: 'Phù hợp cho học sinh, sinh viên học online và giải trí nhẹ. Viền có trầy nhẹ góc dưới, kèm cáp sạc Type-C.',
+                postStatus: 'publish', saleStatus: 'available', author: 'Trần Minh Khoa', customImage: null
+            },
+            {
+                id: 4, code: 'DT04', category: 'Điện thoại',
+                title: 'OPPO Reno6 5G',
+                specs: 'RAM 8GB, ROM 128GB, màn AMOLED 6.43 inch, sạc nhanh SuperVOOC 65W',
+                condition: 'Tốt', price: 3000000,
+                area: 'Khu vực Phú Lạc, Xã Liên Hương',
+                seller: 'Phạm Quốc Bảo', phone: '0937112890',
+                description: 'Thiết kế khung viền vuông vức đẹp mắt, camera chụp nét, sạc đầy pin chỉ trong 35 phút. Tặng kèm 2 ốp lưng mới.',
+                postStatus: 'publish', saleStatus: 'available', author: 'Phạm Quốc Bảo', customImage: null
+            },
+            {
+                id: 5, code: 'DT05', category: 'Điện thoại',
+                title: 'iPhone 12 128GB',
+                specs: 'Chip A14 Bionic, 128GB, màn OLED Super Retina XDR 6.1 inch, hỗ trợ 5G',
+                condition: 'Tốt', price: 6200000,
+                area: 'Thị trấn Liên Hương (cũ), Xã Liên Hương',
+                seller: 'Võ Thanh Tâm', phone: '0976543210',
+                description: 'Bản dung lượng lớn 128GB thoải mái lưu trữ, màu xanh dương, ngoại hình giữ gìn kỹ, không cấn móp.',
+                postStatus: 'publish', saleStatus: 'available', author: 'Võ Thanh Tâm', customImage: null
+            },
+
+            // --- LAPTOP (5 sản phẩm) ---
+            {
+                id: 6, code: 'LT01', category: 'Laptop',
+                title: 'Dell Latitude 5420',
+                specs: 'Core i5-1135G7, RAM 8GB DDR4, SSD 256GB NVMe, màn 14 inch Full HD IPS',
+                condition: 'Tốt', price: 7500000,
+                area: 'Thị trấn Liên Hương (cũ), Xã Liên Hương',
+                seller: 'Đặng Hữu Phước', phone: '0918902345',description: 'Dòng laptop doanh nhân siêu bền của Dell, vỏ nhôm chắc chắn, bàn phím gõ êm có đèn nền. Pin dùng văn phòng 4-5 tiếng, kèm sạc zin.',
+                postStatus: 'publish', saleStatus: 'available', author: 'Đặng Hữu Phước', customImage: null
+            },
+            {
+                id: 7, code: 'LT02', category: 'Laptop',
+                title: 'HP ProBook 440 G8',
+                specs: 'Core i5-1135G7, RAM 8GB, SSD 256GB, màn 14 inch chống chói',
+                condition: 'Khá', price: 7000000,
+                area: 'Khu vực Bình Thạnh, Xã Liên Hương',
+                seller: 'Trần Minh Khoa', phone: '0908776543',
+                description: 'Máy mỏng nhẹ 1.38kg tiện mang đi học, mặt A có vài vết xước lông mèo nhỏ, hoạt động mượt mà mọi tác vụ Office và lập trình.',
+                postStatus: 'publish', saleStatus: 'available', author: 'Trần Minh Khoa', customImage: null
+            },
+            {
+                id: 8, code: 'LT03', category: 'Laptop',
+                title: 'Lenovo ThinkPad T480',
+                specs: 'Core i5-8350U, RAM 8GB, SSD 256GB, màn 14 inch Full HD',
+                condition: 'Khá', price: 5000000,
+                area: 'Khu vực Phước Thể, Xã Liên Hương',
+                seller: 'Ngô Văn Hùng', phone: '0945123789',
+                description: 'Nồi đồng cối đá dòng ThinkPad, bàn phím huyền thoại gõ code cực sướng, đầy đủ cổng kết nối USB-C, HDMI, LAN.',
+                postStatus: 'publish', saleStatus: 'available', author: 'Ngô Văn Hùng', customImage: null
+            },
+            {
+                id: 9, code: 'LT04', category: 'Laptop',
+                title: 'ASUS VivoBook 15',
+                specs: 'Core i3-1005G1, RAM 8GB, SSD 512GB, màn 15.6 inch Full HD',
+                condition: 'Tốt', price: 6000000,
+                area: 'Khu vực Phú Lạc, Xã Liên Hương',
+                seller: 'Huỳnh Thị Ngọc Ánh', phone: '0962334455',
+                description: 'Màn hình lớn 15.6 inch có bàn phím số phụ tiện nhập liệu, ổ cứng SSD 512GB khởi động Windows trong 8 giây.',
+                postStatus: 'publish', saleStatus: 'available', author: 'Huỳnh Thị Ngọc Ánh', customImage: null
+            },
+            {
+                id: 10, code: 'LT05', category: 'Laptop',
+                title: 'Acer Aspire 5',
+                specs: 'Core i5-1135G7, RAM 8GB, SSD 512GB, màn 15.6 inch IPS',
+                condition: 'Cần sửa nhỏ', price: 6300000,
+                area: 'Thị trấn Liên Hương (cũ), Xã Liên Hương',
+                seller: 'Bùi Thanh Tùng', phone: '0903998877',
+                description: 'Cấu hình mạnh chạy đồ họa 2D tốt. Lưu ý: Pin đã chai chỉ cầm được khoảng 30 phút (cắm sạc dùng bình thường), đã trừ tiền thay pin vào giá.',
+                postStatus: 'publish', saleStatus: 'available', author: 'Bùi Thanh Tùng', customImage: null
+            },// --- MÁY TÍNH ĐỂ BÀN (4 sản phẩm) ---
+            {
+                id: 11, code: 'PC01', category: 'Máy tính để bàn',
+                title: 'PC văn phòng Core i5-8400',
+                specs: 'Core i5-8400 (6 nhân), RAM 8GB, SSD 240GB, vỏ case nhỏ gọn',
+                condition: 'Khá', price: 4200000,
+                area: 'Thị trấn Liên Hương (cũ), Xã Liên Hương',
+                seller: 'Trịnh Quốc Việt', phone: '0919887766',
+                description: 'Thùng máy văn phòng chạy êm, mát, đã cài sẵn Windows 10 và bộ Office đầy đủ. Thích hợp làm việc tại nhà hoặc cửa hàng.',
+                postStatus: 'publish', saleStatus: 'available', author: 'Trịnh Quốc Việt', customImage: null
+            },
+            {
+                id: 12, code: 'PC02', category: 'Máy tính để bàn',
+                title: 'PC văn phòng Core i5-9400',
+                specs: 'Core i5-9400, RAM 16GB DDR4, SSD 256GB NVMe, nguồn 450W công suất thực',
+                condition: 'Tốt', price: 5200000,
+                area: 'Khu vực Bình Thạnh, Xã Liên Hương',
+                seller: 'Lý Minh Tuấn', phone: '0988112233',
+                description: 'RAM 16GB chạy đa nhiệm mở hàng chục tab trình duyệt không giật lag. Máy sạch sẽ, vệ sinh tra keo tản nhiệt định kỳ.',
+                postStatus: 'publish', saleStatus: 'available', author: 'Lý Minh Tuấn', customImage: null
+            },
+            {
+                id: 13, code: 'PC03', category: 'Máy tính để bàn',
+                title: 'PC mini Dell OptiPlex 3070 Micro',
+                specs: 'Core i3-9100T, RAM 8GB, SSD 256GB, kích thước siêu nhỏ gọn',
+                condition: 'Tốt', price: 3800000,
+                area: 'Khu vực Phước Thể, Xã Liên Hương',
+                seller: 'Đoàn Văn Sơn', phone: '0933445566',
+                description: 'Máy đồng bộ Dell siêu bền, tiết kiệm điện, có sẵn Wi-Fi và Bluetooth tích hợp, kèm adapter nguồn Dell chính hãng.',
+                postStatus: 'publish', saleStatus: 'available', author: 'Đoàn Văn Sơn', customImage: null
+            },
+            {
+                id: 14, code: 'PC04', category: 'Máy tính để bàn',
+                title: 'Bộ máy tính học tập cơ bản (Kèm màn 22")',
+                specs: 'Core i3-10100, RAM 8GB, SSD 256GB, kèm màn hình 22 inch FHD + phím chuột',
+                condition: 'Khá', price: 4500000,
+                area: 'Khu vực Phú Lạc, Xã Liên Hương',
+                seller: 'Nguyễn Thị Thu Hà', phone: '0977665544',
+                description: 'Trọn bộ đầy đủ thùng máy, màn hình 22 inch, bàn phím, chuột và dây cáp. Mua về cắm điện là sử dụng ngay cho con em học tập.',
+                postStatus: 'publish', saleStatus: 'available', author: 'Nguyễn Thị Thu Hà', customImage: null
+            },
+
+            // --- MÁY TÍNH BẢNG (4 sản phẩm) ---
+            {
+                id: 15, code: 'TB01', category: 'Máy tính bảng',title: 'iPad Gen 8 Wi-Fi 32GB',
+                specs: 'Chip A12 Bionic, bộ nhớ 32GB, màn hình Retina 10.2 inch, Touch ID',
+                condition: 'Tốt', price: 4000000,
+                area: 'Thị trấn Liên Hương (cũ), Xã Liên Hương',
+                seller: 'Phan Thị Kim Ngân', phone: '0913556677',
+                description: 'Máy dùng đọc tài liệu, xem YouTube, học tiếng Anh rất mượt. Pin trâu 8 tiếng liên tục, tặng kèm bao da gập.',
+                postStatus: 'publish', saleStatus: 'available', author: 'Phan Thị Kim Ngân', customImage: null
+            },
+            {
+                id: 16, code: 'TB02', category: 'Máy tính bảng',
+                title: 'Samsung Galaxy Tab A8',
+                specs: 'RAM 3GB, ROM 32GB (hỗ trợ thẻ nhớ), màn 10.5 inch, 4 loa Dolby Atmos',
+                condition: 'Khá', price: 3000000,
+                area: 'Khu vực Bình Thạnh, Xã Liên Hương',
+                seller: 'Trần Minh Khoa', phone: '0908776543',
+                description: 'Màn hình lớn 10.5 inch, 4 loa nghe nhạc xem phim cực hay. Có khe cắm sim 4G tiện mang đi lại.',
+                postStatus: 'publish', saleStatus: 'available', author: 'Trần Minh Khoa', customImage: null
+            },
+            {
+                id: 17, code: 'TB03', category: 'Máy tính bảng',
+                title: 'Lenovo Tab M10 HD',
+                specs: 'RAM 2GB, ROM 32GB, màn 10.1 inch HD IPS, pin 5000mAh',
+                condition: 'Khá', price: 2300000,
+                area: 'Khu vực Phước Thể, Xã Liên Hương',
+                seller: 'Vũ Đình Phong', phone: '0944778899',
+                description: 'Giá rẻ phù hợp cho trẻ nhỏ học qua ứng dụng hoặc người lớn tuổi đọc báo, xem tin tức.',
+                postStatus: 'publish', saleStatus: 'available', author: 'Vũ Đình Phong', customImage: null
+            },
+            {
+                id: 18, code: 'TB04', category: 'Máy tính bảng',
+                title: 'iPad Gen 9 Wi-Fi 64GB',
+                specs: 'Chip A13 Bionic, bộ nhớ 64GB, màn 10.2 inch True Tone, camera trước 12MP',
+                condition: 'Tốt', price: 5000000,
+                area: 'Thị trấn Liên Hương (cũ), Xã Liên Hương',
+                seller: 'Lê Hoàng Phúc', phone: '0989001122',
+                description: 'Bản 64GB thoải mái cài ứng dụng, ngoại hình như mới 98%, hỗ trợ Apple Pencil 1 cho bạn nào cần ghi chú.',
+                postStatus: 'publish', saleStatus: 'available', author: 'Lê Hoàng Phúc', customImage: null
+            },
+
+            // --- MÀN HÌNH (5 sản phẩm) ---
+            {
+                id: 19, code: 'MH01', category: 'Màn hình',
+                title: 'Màn hình LG 22 inch Full HD',
+                specs: '22 inch, 1920x1080, tấm nền IPS, cổng HDMI/VGA',
+                condition: 'Tốt', price: 1300000,
+                area: 'Khu vực Phú Lạc, Xã Liên Hương',
+                seller: 'Mai Văn Dũng', phone: '0905123456',description: 'Màu sắc chuẩn IPS không điểm chết, không bầm sáng, chân đế chắc chắn, kèm nguồn và dây HDMI.',
+                postStatus: 'publish', saleStatus: 'available', author: 'Mai Văn Dũng', customImage: null
+            },
+            {
+                id: 20, code: 'MH02', category: 'Màn hình',
+                title: 'Màn hình Dell 24 inch Full HD',
+                specs: '24 inch, 1920x1080, tấm nền IPS, cổng HDMI/DisplayPort/VGA',
+                condition: 'Tốt', price: 2000000,
+                area: 'Thị trấn Liên Hương (cũ), Xã Liên Hương',
+                seller: 'Trần Quốc Trung', phone: '0917223344',
+                description: 'Màn Dell hiển thị dịu mắt, chân đế xoay dọc ngang linh hoạt, rất phù hợp làm màn hình phụ lập trình.',
+                postStatus: 'publish', saleStatus: 'available', author: 'Trần Quốc Trung', customImage: null
+            },
+            {
+                id: 21, code: 'MH03', category: 'Màn hình',
+                title: 'Màn hình Samsung 24 inch',
+                specs: '24 inch, 1920x1080, tấm nền VA, cổng HDMI/VGA',
+                condition: 'Khá', price: 1800000,
+                area: 'Khu vực Bình Thạnh, Xã Liên Hương',
+                seller: 'Nguyễn Hữu Nghĩa', phone: '0938554433',
+                description: 'Thiết kế viền mỏng hiện đại, độ tương phản cao, ngoại hình còn sạch đẹp, hoạt động ổn định.',
+                postStatus: 'publish', saleStatus: 'available', author: 'Nguyễn Hữu Nghĩa', customImage: null
+            },
+            {
+                id: 22, code: 'MH04', category: 'Màn hình',
+                title: 'Màn hình AOC 27 inch 75Hz',
+                specs: '27 inch, 1920x1080, tấm nền IPS, tần số quét 75Hz, HDMI',
+                condition: 'Tốt', price: 2500000,
+                area: 'Thị trấn Liên Hương (cũ), Xã Liên Hương',
+                seller: 'Phạm Minh Triết', phone: '0971889900',
+                description: 'Kích thước lớn 27 inch không gian làm việc rộng rãi, tần số quét 75Hz mượt mà, không lỗi lầm.',
+                postStatus: 'publish', saleStatus: 'available', author: 'Phạm Minh Triết', customImage: null
+            },
+            {
+                id: 23, code: 'MH05', category: 'Màn hình',
+                title: 'Màn hình ASUS 23.8 inch IPS',
+                specs: '23.8 inch, 1920x1080, tấm nền IPS, công nghệ lọc ánh sáng xanh, HDMI',
+                condition: 'Khá', price: 2100000,
+                area: 'Khu vực Phước Thể, Xã Liên Hương',
+                seller: 'Hồ Thị Thanh Trúc', phone: '0965443322',
+                description: 'Màn hình còn mới, chân đế có trầy nhẹ, hiển thị sắc nét, kèm cáp nguồn và dây HDMI đầy đủ.',
+                postStatus: 'publish', saleStatus: 'available', author: 'Hồ Thị Thanh Trúc', customImage: null
+            },
+
+            // --- PHỤ KIỆN (5 sản phẩm) ---
+            {
+                id: 24, code: 'PK01', category: 'Phụ kiện',title: 'Bàn phím cơ có dây Full-size',
+                specs: 'Switch Blue gõ nảy, layout 104 phím full-size, đèn LED nền, kết nối USB',
+                condition: 'Khá', price: 350000,
+                area: 'Thị trấn Liên Hương (cũ), Xã Liên Hương',
+                seller: 'Trần Minh Khoa', phone: '0908776543',
+                description: 'Tất cả phím nhận nhạy 100%, đã vệ sinh sạch sẽ keycap, dây bọc dù chống đứt.',
+                postStatus: 'publish', saleStatus: 'available', author: 'Trần Minh Khoa', customImage: null
+            },
+            {
+                id: 25, code: 'PK02', category: 'Phụ kiện',
+                title: 'Chuột không dây Logitech 2.4GHz',
+                specs: 'Kết nối không dây 2.4GHz kèm đầu thu USB receiver, DPI 1000',
+                condition: 'Khá', price: 150000,
+                area: 'Khu vực Bình Thạnh, Xã Liên Hương',
+                seller: 'Lê Văn Tài', phone: '0912009988',
+                description: 'Chuột nhỏ gọn tiết kiệm pin, nút bấm êm, tặng kèm 1 viên pin AA mới.',
+                postStatus: 'publish', saleStatus: 'available', author: 'Lê Văn Tài', customImage: null
+            },
+            {
+                id: 26, code: 'PK03', category: 'Phụ kiện',
+                title: 'Tai nghe chụp tai có micro',
+                specs: 'Jack 3.5mm tương thích laptop/điện thoại, đệm tai êm, micro lọc ồn',
+                condition: 'Khá', price: 300000,
+                area: 'Khu vực Phước Thể, Xã Liên Hương',
+                seller: 'Nguyễn Ngọc Trâm', phone: '0984556611',
+                description: 'Âm thanh rõ ràng, micro thu âm tốt phục vụ học trực tuyến và họp nhóm.',
+                postStatus: 'publish', saleStatus: 'available', author: 'Nguyễn Ngọc Trâm', customImage: null
+            },
+            {
+                id: 27, code: 'PK04', category: 'Phụ kiện',
+                title: 'Webcam USB Full HD 1080p',
+                specs: 'Độ phân giải 1080p 30fps, cắm cổng USB tự nhận driver, tích hợp micro',
+                condition: 'Tốt', price: 250000,
+                area: 'Khu vực Phú Lạc, Xã Liên Hương',
+                seller: 'Đặng Quốc Khánh', phone: '0939112244',
+                description: 'Hình ảnh sáng rõ ngay cả trong phòng ánh sáng vừa phải, kẹp chắc chắn trên màn hình PC hoặc laptop.',
+                postStatus: 'publish', saleStatus: 'available', author: 'Đặng Quốc Khánh', customImage: null
+            },
+            {
+                id: 28, code: 'PK05', category: 'Phụ kiện',
+                title: 'Loa vi tính 2.0 để bàn',
+                specs: 'Công suất 6W, nguồn cấp cổng USB, jack âm thanh 3.5mm, nút chỉnh âm lượng',
+                condition: 'Khá', price: 280000,
+                area: 'Thị trấn Liên Hương (cũ), Xã Liên Hương',
+                seller: 'Võ Minh Quân', phone: '0973221100',
+                description: 'Loa nghe nhạc, xem phim trong phòng nhỏ ấm áp, không rè khi mở lớn.',postStatus: 'publish', saleStatus: 'available', author: 'Võ Minh Quân', customImage: null
+            }
+        ];
+
+        /**
+         * 2. TRẠNG THÁI ỨNG DỤNG (STATE MANAGEMENT)
+         */
+        let state = {
+            currentView: 'home',
+            role: 'member', // 'guest' | 'member' | 'admin'
+            currentUser: 'Trần Minh Khoa',
+            products: JSON.parse(JSON.stringify(INITIAL_PRODUCTS)),
+            currentPage: 1,
+            itemsPerPage: 12,
+            adminFilter: 'all',
+            selectedProduct: null,
+            uploadedImageBase64: null
+        };
+
+        const CATEGORIES = [
+            { name: 'Điện thoại', slug: 'dien-thoai' },
+            { name: 'Laptop', slug: 'laptop' },
+            { name: 'Máy tính để bàn', slug: 'may-tinh-de-ban' },
+            { name: 'Máy tính bảng', slug: 'may-tinh-bang' },
+            { name: 'Màn hình', slug: 'man-hinh' },
+            { name: 'Phụ kiện', slug: 'phu-kien' }
+        ];
+
+        /**
+         * 3. HÀM TIỆN ÍCH (HELPERS - Tương đương helpers.php)
+         */
+        function formatPriceVND(price) {
+            return Number(price).toLocaleString('vi-VN') + ' ₫';
+        }
+
+        function getConditionBadgeClass(condition) {
+            if (condition === 'Tốt') return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+            if (condition === 'Khá') return 'bg-sky-50 text-sky-700 border-sky-200';
+            return 'bg-amber-50 text-amber-700 border-amber-200';
+        }
+
+        function getPostStatusLabel(status) {
+            if (status === 'publish') return { text: 'Đang hiển thị', cls: 'bg-mint-100 text-mint-700' };
+            if (status === 'pending') return { text: 'Chờ duyệt', cls: 'bg-amber-100 text-amber-800' };
+            return { text: 'Bản nháp / Ẩn', cls: 'bg-slate-200 text-slate-700' };
+        }
+
+        // Tạo hình minh họa vector SVG sắc nét theo từng danh mục sản phẩm (không phụ thuộc link ảnh ngoài)
+        function getCategorySVG(category, sizeClass = "w-20 h-20") {
+            const colors = {
+                'Điện thoại': { bg: '#e0f2fe', stroke: '#0f2942', accent: '#10b981' },
+                'Laptop': { bg: '#ecfdf5', stroke: '#0f2942', accent: '#059669' },
+                'Máy tính để bàn': { bg: '#f1f5f9', stroke: '#0f2942', accent: '#0284c7' },
+                'Máy tính bảng': { bg: '#fef3c7', stroke: '#0f2942', accent: '#d97706' },
+                'Màn hình': { bg: '#e0e7ff', stroke: '#0f2942', accent: '#4f46e5' },
+                'Phụ kiện': { bg: '#fae8ff', stroke: '#0f2942', accent: '#9333ea' }
+            };
+            const c = colors[category] || colors['Laptop'];
+
+            switch (category) {
+                case 'Điện thoại':
+                    return `<svg class="${sizeClass}" viewBox="0 0 80 80" fill="none">
+                        <rect x="22" y="8" width="36" height="64" rx="7" fill="${c.bg}" stroke="${c.stroke}" stroke-width="3"/><rect x="26" y="15" width="28" height="48" rx="3" fill="#ffffff"/>
+                        <line x1="36" y1="11.5" x2="44" y2="11.5" stroke="${c.stroke}" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="40" cy="67" r="2" fill="${c.accent}"/>
+                        <path d="M31 45L38 36L43 41L49 32" stroke="${c.accent}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>`;
+                case 'Laptop':
+                    return `<svg class="${sizeClass}" viewBox="0 0 80 80" fill="none">
+                        <rect x="14" y="16" width="52" height="36" rx="4" fill="${c.bg}" stroke="${c.stroke}" stroke-width="3"/>
+                        <rect x="19" y="21" width="42" height="26" rx="2" fill="#ffffff"/>
+                        <path d="M8 52H72L68 60H12L8 52Z" fill="${c.stroke}"/>
+                        <rect x="34" y="54" width="12" height="2.5" rx="1" fill="${c.accent}"/>
+                        <circle cx="40" cy="34" r="6" fill="${c.accent}" fill-opacity="0.2" stroke="${c.accent}" stroke-width="2"/>
+                    </svg>`;
+                case 'Máy tính để bàn':
+                    return `<svg class="${sizeClass}" viewBox="0 0 80 80" fill="none">
+                        <rect x="10" y="18" width="42" height="30" rx="3" fill="${c.bg}" stroke="${c.stroke}" stroke-width="3"/>
+                        <rect x="14" y="22" width="34" height="22" fill="#ffffff"/>
+                        <path d="M26 48L24 58H38L36 48" stroke="${c.stroke}" stroke-width="3" stroke-linejoin="round"/>
+                        <line x1="20" y1="58" x2="42" y2="58" stroke="${c.stroke}" stroke-width="3" stroke-linecap="round"/>
+                        <rect x="56" y="16" width="16" height="42" rx="3" fill="${c.stroke}"/>
+                        <circle cx="64" cy="24" r="2.5" fill="${c.accent}"/>
+                        <line x1="60" y1="32" x2="68" y2="32" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+                    </svg>`;
+                case 'Máy tính bảng':
+                    return `<svg class="${sizeClass}" viewBox="0 0 80 80" fill="none">
+                        <rect x="16" y="10" width="48" height="60" rx="6" fill="${c.bg}" stroke="${c.stroke}" stroke-width="3"/>
+                        <rect x="21" y="16" width="38" height="46" rx="2" fill="#ffffff"/>
+                        <circle cx="40" cy="65.5" r="2" fill="${c.accent}"/>
+                        <rect x="27" y="24" width="18" height="4" rx="2" fill="${c.accent}"/>
+                        <rect x="27" y="32" width="26" height="3" rx="1.5" fill="#cbd5e1"/>
+                        <rect x="27" y="39" width="22" height="3" rx="1.5" fill="#cbd5e1"/>
+                    </svg>`;
+                case 'Màn hình':
+                    return `<svg class="${sizeClass}" viewBox="0 0 80 80" fill="none"><rect x="10" y="14" width="60" height="40" rx="4" fill="${c.bg}" stroke="${c.stroke}" stroke-width="3"/>
+                        <rect x="15" y="19" width="50" height="30" rx="2" fill="#ffffff"/>
+                        <path d="M34 54L31 64H49L46 54" stroke="${c.stroke}" stroke-width="3" stroke-linejoin="round"/>
+                        <line x1="26" y1="64" x2="54" y2="64" stroke="${c.stroke}" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M22 41L33 30L42 37L55 25" stroke="${c.accent}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>`;
+                default: // Phụ kiện
+                    return `<svg class="${sizeClass}" viewBox="0 0 80 80" fill="none">
+                        <path d="M20 42V36C20 24.9543 28.9543 16 40 16C51.0457 16 60 24.9543 60 36V42" stroke="${c.stroke}" stroke-width="3.5" stroke-linecap="round"/>
+                        <rect x="14" y="38" width="12" height="20" rx="5" fill="${c.accent}" stroke="${c.stroke}" stroke-width="2.5"/>
+                        <rect x="54" y="38" width="12" height="20" rx="5" fill="${c.accent}" stroke="${c.stroke}" stroke-width="2.5"/>
+                        <path d="M60 58C60 63 55 66 46 66H40" stroke="${c.stroke}" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>`;
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const bgClass = type === 'success' ? 'bg-navy-900 border-mint-500 text-white' :
+                            type === 'warning' ? 'bg-amber-600 border-amber-300 text-white' :
+                            'bg-red-600 border-red-300 text-white';
+
+            toast.className = `pointer-events-auto border-l-4 ${bgClass} px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center justify-between gap-3 fade-in`;
+            toast.innerHTML = `
+                <span>${message}</span>
+                <button onclick="this.parentElement.remove()" class="text-white/70 hover:text-white font-bold cursor-pointer">✕</button>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                if (toast.parentElement) toast.remove();
+            }, 4000);
+        }
+
+        /**
+         * 4. ĐIỀU HƯỚNG & PHÂN QUYỀN (NAVIGATION & ROLES)
+         */
+        function navigateTo(viewName) {
+            state.currentView = viewName;
+            const views = ['home', 'listings', 'submit', 'my-listings', 'admin'];
+            views.forEach(v => {
+                const el = document.getElementById(`view-${v}`);
+                if (el) el.classList.toggle('hidden', v !== viewName);
+            });
+
+            // Cập nhật trạng thái active trên thanh điều hướng
+            document.querySelectorAll('.nav-btn').forEach(btn => {const target = btn.getAttribute('data-nav');
+                if (target === 'submit') return;
+                if (target === viewName) {
+                    btn.classList.add('bg-navy-800', 'text-mint-400');
+                    btn.classList.remove('text-slate-200', 'hover:bg-navy-800/60');
+                } else {
+                    btn.classList.remove('bg-navy-800', 'text-mint-400');
+                    btn.classList.add('text-slate-200', 'hover:bg-navy-800/60');
+                }
+            });
+
+            // Render dữ liệu tương ứng khi chuyển trang
+            if (viewName === 'home') renderHome();
+            if (viewName === 'listings') applyFilters(state.currentPage);
+            if (viewName === 'submit') updateSubmitViewByRole();
+            if (viewName === 'my-listings') renderMyListings();
+            if (viewName === 'admin') renderAdminView();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchRole(newRole) {
+            state.role = newRole;
+            document.getElementById('roleSwitcher').value = newRole;
+
+            const navMyListings = document.getElementById('navMyListings');
+            const navAdmin = document.getElementById('navAdmin');
+
+            if (newRole === 'guest') {
+                navMyListings.classList.add('hidden');
+                navAdmin.classList.add('hidden');
+                showToast('Đang trải nghiệm với vai trò: Khách truy cập (Chưa đăng nhập)', 'warning');
+                if (state.currentView === 'my-listings' || state.currentView === 'admin') {
+                    navigateTo('home');
+                } else if (state.currentView === 'submit') {
+                    updateSubmitViewByRole();
+                }
+            } else if (newRole === 'member') {
+                state.currentUser = 'Trần Minh Khoa';
+                navMyListings.classList.remove('hidden');
+                navAdmin.classList.add('hidden');
+                document.getElementById('inputSeller').value = state.currentUser;
+                showToast('Đã đăng nhập tài khoản Thành viên: Trần Minh Khoa (Subscriber)', 'success');
+                if (state.currentView === 'admin') navigateTo('my-listings');
+                if (state.currentView === 'submit') updateSubmitViewByRole();
+                if (state.currentView === 'my-listings') renderMyListings();
+            } else if (newRole === 'admin') {
+                state.currentUser = 'Đỗ Thị Thanh Hằng';
+                navMyListings.classList.remove('hidden');
+                navAdmin.classList.remove('hidden');
+                document.getElementById('inputSeller').value = state.currentUser;
+                showToast('Đã đăng nhập Quản trị viên: Đỗ Thị Thanh Hằng (Administrator)', 'success');
+                if (state.currentView === 'submit') updateSubmitViewByRole();
+                if (state.currentView === 'admin') renderAdminView();if (state.currentView === 'my-listings') renderMyListings();
+            }
+            updatePendingBadge();
+        }
+
+        function updatePendingBadge() {
+            const pendingCount = state.products.filter(p => p.postStatus === 'pending').length;
+            const badge = document.getElementById('pendingBadge');
+            if (pendingCount > 0) {
+                badge.textContent = pendingCount;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        /**
+         * 5. RENDER THẺ SẢN PHẨM (PRODUCT CARD COMPONENT)
+         */
+        function createProductCardHTML(product) {
+            const isSold = product.saleStatus === 'sold';
+            const condClass = getConditionBadgeClass(product.condition);
+
+            const imageContent = product.customImage
+                ? `<img src="${product.customImage}" alt="${product.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">`
+                : `<div class="group-hover:scale-110 transition duration-300">${getCategorySVG(product.category, 'w-20 h-20')}</div>`;
+
+            return `
+                <article onclick="openDetailModal(${product.id})" class="group bg-white rounded-2xl border border-slate-200 hover:border-mint-500 shadow-xs hover:shadow-md transition overflow-hidden flex flex-col cursor-pointer relative">
+                    <!-- Nhãn Đã bán nếu ds_status === 'sold' -->
+                    ${isSold ? `
+                        <div class="absolute top-3 left-3 z-10 bg-navy-900/90 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg shadow-sm">
+                            ĐÃ BÁN
+                        </div>
+                    ` : ''}
+                    <div class="absolute top-3 right-3 z-10 bg-white/90 backdrop-blur-xs text-slate-600 font-mono text-[11px] font-semibold px-2 py-0.5 rounded-md border border-slate-200">
+                        ${product.code}
+                    </div>
+
+                    <!-- Khung ảnh -->
+                    <div class="aspect-4/3 bg-slate-50 border-b border-slate-100 flex items-center justify-center overflow-hidden ${isSold ? 'opacity-65' : ''}">
+                        ${imageContent}
+                    </div>
+
+                    <!-- Nội dung thẻ -->
+                    <div class="p-4 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                                <span class="text-[11px] font-semibold text-mint-700 bg-mint-50 px-2 py-0.5 rounded-md">${product.category}</span>
+                                <span class="text-[11px] font-medium px-2 py-0.5 rounded-md border ${condClass}">${product.condition}</span>
+                            </div><h3 class="font-bold text-navy-900 text-sm sm:text-base line-clamp-2 group-hover:text-mint-600 transition leading-snug">
+                                ${product.title}
+                            </h3>
+                            <p class="text-xs text-slate-500 line-clamp-1 mt-1">${product.specs || 'Xem chi tiết cấu hình'}</p>
+                        </div>
+
+                        <div class="mt-3 pt-3 border-t border-slate-100">
+                            <div class="text-base sm:text-lg font-extrabold ${isSold ? 'text-slate-400 line-through' : 'text-red-600'}">
+                                ${formatPriceVND(product.price)}
+                            </div>
+                            <div class="flex items-center gap-1 text-[11px] text-slate-500 mt-1 truncate">
+                                <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                <span class="truncate">${product.area}</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        /**
+         * 6. TRANG CHỦ (HOME VIEW - UC01)
+         */
+        function renderHome() {
+            const published = state.products.filter(p => p.postStatus === 'publish');
+            document.getElementById('totalPublishedCount').textContent = published.length;
+
+            // Render 6 thẻ danh mục kèm số lượng tin đang hiển thị
+            const catGrid = document.getElementById('homeCategoryGrid');
+            catGrid.innerHTML = CATEGORIES.map(cat => {
+                const count = published.filter(p => p.category === cat.name).length;
+                return `
+                    <div onclick="filterByCategoryFromHome('${cat.name}')" class="bg-white hover:bg-mint-50/50 border border-slate-200 hover:border-mint-500 rounded-2xl p-4 text-center shadow-xs hover:shadow-sm transition cursor-pointer group flex flex-col items-center justify-center">
+                        <div class="mb-2.5 group-hover:scale-110 transition duration-200">
+                            ${getCategorySVG(cat.name, 'w-12 h-12')}
+                        </div>
+                        <div class="font-bold text-navy-900 text-xs sm:text-sm group-hover:text-mint-700">${cat.name}</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">${count} sản phẩm</div>
+                    </div>
+                `;
+            }).join('');
+
+            // Render 8 tin mới nhất (ưu tiên tin mới đăng lên đầu)
+            const latest8 = [...published].reverse().slice(0, 8);const latestGrid = document.getElementById('homeLatestGrid');
+            latestGrid.innerHTML = latest8.map(p => createProductCardHTML(p)).join('');
+        }
+
+        function handleQuickSearch(e) {
+            e.preventDefault();
+            const kw = document.getElementById('homeSearchInput').value.trim();
+            const cat = document.getElementById('homeCategorySelect').value;
+            document.getElementById('filterKeyword').value = kw;
+            document.getElementById('filterCategory').value = cat;
+            document.getElementById('filterMinPrice').value = '';
+            document.getElementById('filterMaxPrice').value = '';
+            document.getElementById('filterCondition').value = '';
+            navigateTo('listings');
+        }
+
+        function filterByCategoryFromHome(categoryName) {
+            document.getElementById('filterKeyword').value = '';
+            document.getElementById('filterCategory').value = categoryName;
+            document.getElementById('filterMinPrice').value = '';
+            document.getElementById('filterMaxPrice').value = '';
+            document.getElementById('filterCondition').value = '';
+            navigateTo('listings');
+        }
+
+        function resetFiltersAndGo() {
+            clearFilters(false);
+            navigateTo('listings');
+        }
+
+        /**
+         * 7. DANH SÁCH, TÌM KIẾM, LỌC & PHÂN TRANG (UC02)
+         */
+        function applyFilters(page = 1) {
+            state.currentPage = page;
+            const keyword = document.getElementById('filterKeyword').value.trim().toLowerCase();
+            const category = document.getElementById('filterCategory').value;
+            const minPriceVal = document.getElementById('filterMinPrice').value;
+            const maxPriceVal = document.getElementById('filterMaxPrice').value;
+            const condition = document.getElementById('filterCondition').value;
+
+            const minPrice = minPriceVal !== '' ? Number(minPriceVal) : null;
+            const maxPrice = maxPriceVal !== '' ? Number(maxPriceVal) : null;
+
+            // Chỉ lấy tin đã xuất bản (publish) và đảo ngược để tin mới nhất lên trước
+            const filtered = [...state.products].reverse().filter(p => {
+                if (p.postStatus !== 'publish') return false;
+                if (keyword) {
+                    const matchText = `${p.title} ${p.specs} ${p.description} ${p.code}`.toLowerCase();
+                    if (!matchText.includes(keyword)) return false;
+                }
+                if (category && p.category !== category) return false;
+                if (minPrice !== null && p.price < minPrice) return false;
+                if (maxPrice !== null && p.price > maxPrice) return false;
+                if (condition && p.condition !== condition) return false;
+                return true;
+            });
+
+            document.getElementById('filterResultCount').textContent = filtered.length;const grid = document.getElementById('listingsGrid');
+            const emptyBox = document.getElementById('emptyListingsState');
+            const paginationEl = document.getElementById('paginationControls');
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyBox.classList.remove('hidden');
+                paginationEl.innerHTML = '';
+                return;
+            }
+
+            emptyBox.classList.add('hidden');
+
+            // Phân trang 12 tin/trang
+            const totalPages = Math.ceil(filtered.length / state.itemsPerPage);
+            if (state.currentPage > totalPages) state.currentPage = totalPages;
+
+            const startIdx = (state.currentPage - 1) * state.itemsPerPage;
+            const pageItems = filtered.slice(startIdx, startIdx + state.itemsPerPage);
+
+            grid.innerHTML = pageItems.map(p => createProductCardHTML(p)).join('');
+
+            // Render nút phân trang
+            if (totalPages > 1) {
+                let pagHTML = '';
+                for (let i = 1; i <= totalPages; i++) {
+                    const activeCls = i === state.currentPage
+                        ? 'bg-navy-900 text-white border-navy-900'
+                        : 'bg-white text-navy-900 border-slate-200 hover:bg-slate-50';
+                    pagHTML += `<button onclick="applyFilters(${i})" class="w-9 h-9 rounded-xl border text-xs font-bold transition cursor-pointer ${activeCls}">${i}</button>`;
+                }
+                paginationEl.innerHTML = pagHTML;
+            } else {
+                paginationEl.innerHTML = '';
+            }
+        }
+
+        function clearFilters(reRender = true) {
+            document.getElementById('filterKeyword').value = '';
+            document.getElementById('filterCategory').value = '';
+            document.getElementById('filterMinPrice').value = '';
+            document.getElementById('filterMaxPrice').value = '';
+            document.getElementById('filterCondition').value = '';
+            if (reRender) applyFilters(1);
+        }
+
+        /**
+         * 8. MODAL CHI TIẾT TIN ĐĂNG & LIÊN HỆ (UC03 & UC04)
+         */
+        function openDetailModal(productId) {
+            const product = state.products.find(p => p.id === productId);
+            if (!product) return;
+            state.selectedProduct = product;
+
+            document.getElementById('modalCategoryBreadcrumb').textContent = product.category;
+            document.getElementById('modalCodeBadge').textContent = product.code;
+            document.getElementById('modalTitle').textContent = product.title;
+            document.getElementById('modalPrice').textContent = formatPriceVND(product.price);
+            document.getElementById('modalArea').textContent = product.area;
+            document.getElementById('modalSpecs').textContent = product.specs || 'Không có thông số bổ sung';document.getElementById('modalDescription').textContent = product.description;
+            document.getElementById('modalSeller').textContent = product.seller;
+            document.getElementById('modalPhone').textContent = product.phone;
+
+            const saleBadge = document.getElementById('modalSaleStatusBadge');
+            if (product.saleStatus === 'sold') {
+                saleBadge.textContent = 'Đã bán';
+                saleBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-slate-200 text-slate-700';
+            } else {
+                saleBadge.textContent = 'Đang bán';
+                saleBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-mint-100 text-mint-700';
+            }
+
+            const condBadge = document.getElementById('modalConditionBadge');
+            condBadge.textContent = `Tình trạng: ${product.condition}`;
+            condBadge.className = `text-xs font-semibold px-2.5 py-1 rounded-full border ${getConditionBadgeClass(product.condition)}`;
+
+            const imgContainer = document.getElementById('modalImageContainer');
+            if (product.customImage) {
+                imgContainer.innerHTML = `<img src="${product.customImage}" alt="${product.title}" class="w-full h-full object-cover">`;
+            } else {
+                imgContainer.innerHTML = getCategorySVG(product.category, 'w-32 h-32');
+            }
+
+            document.getElementById('detailModal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detailModal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        function closeDetailModalOnBackdrop(e) {
+            if (e.target.id === 'detailModal') closeDetailModal();
+        }
+
+        function copySellerPhone() {
+            if (!state.selectedProduct) return;
+            const phone = state.selectedProduct.phone;
+            const tempInput = document.createElement('input');
+            tempInput.value = phone;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`Đã sao chép số điện thoại người bán: ${phone}`, 'success');
+        }
+
+        /**
+         * 9. ĐĂNG TIN & SỬA TIN (UC06, TC09, TC10, TC11, TC14)
+         */
+        function updateSubmitViewByRole() {
+            const warning = document.getElementById('submitGuestWarning');
+            const container = document.getElementById('submitFormContainer');
+            if (state.role === 'guest') {
+                warning.classList.remove('hidden');
+                container.classList.add('hidden');
+            } else {
+                warning.classList.add('hidden');
+                container.classList.remove('hidden');document.getElementById('inputSeller').value = state.currentUser;
+            }
+        }
+
+        function openCreateForm() {
+            document.getElementById('editListingId').value = '';
+            document.getElementById('submitFormTitle').textContent = 'Đăng tin rao bán sản phẩm';
+            document.getElementById('submitFormBtn').textContent = 'Gửi tin duyệt';
+            document.getElementById('listingForm').reset();
+            document.getElementById('inputSeller').value = state.currentUser;
+            document.getElementById('formErrorBox').classList.add('hidden');
+            clearImageInput();
+            navigateTo('submit');
+        }
+
+        function openEditForm(productId) {
+            const product = state.products.find(p => p.id === productId);
+            if (!product) return;
+
+            // Kiểm tra quyền sở hữu (TC17)
+            if (state.role !== 'admin' && product.author !== state.currentUser) {
+                showToast('Lỗi phân quyền: Bạn không có quyền sửa tin của người khác!', 'error');
+                return;
+            }
+
+            document.getElementById('editListingId').value = product.id;
+            document.getElementById('submitFormTitle').textContent = `Chỉnh sửa tin đăng (${product.code})`;
+            document.getElementById('submitFormBtn').textContent = 'Lưu thay đổi & Gửi duyệt lại';
+            document.getElementById('inputTitle').value = product.title;
+            document.getElementById('inputCategory').value = product.category;
+            document.getElementById('inputCondition').value = product.condition;
+            document.getElementById('inputPrice').value = product.price;
+            document.getElementById('inputArea').value = product.area;
+            document.getElementById('inputSpecs').value = product.specs;
+            document.getElementById('inputDescription').value = product.description;
+            document.getElementById('inputSeller').value = product.seller;
+            document.getElementById('inputPhone').value = product.phone;
+            document.getElementById('formErrorBox').classList.add('hidden');
+
+            if (product.customImage) {
+                state.uploadedImageBase64 = product.customImage;
+                document.getElementById('imagePreviewEl').src = product.customImage;
+                document.getElementById('imagePreviewWrapper').classList.remove('hidden');
+                document.getElementById('imagePreviewWrapper').classList.add('flex');
+            } else {
+                clearImageInput();
+            }
+
+            navigateTo('submit');
+        }
+
+        function handleImagePreview(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const validTypes = ['image/jpeg', 'image/png', 'image/webp'];
+            if (!validTypes.includes(file.type)) {showToast('Định dạng ảnh không hợp lệ! Chỉ chấp nhận JPG, PNG hoặc WebP.', 'error');
+                event.target.value = '';
+                return;
+            }
+            if (file.size > 2 * 1024 * 1024) {
+                showToast('Dung lượng ảnh vượt quá giới hạn 2 MB!', 'error');
+                event.target.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                state.uploadedImageBase64 = e.target.result;
+                document.getElementById('imagePreviewEl').src = e.target.result;
+                document.getElementById('imagePreviewWrapper').classList.remove('hidden');
+                document.getElementById('imagePreviewWrapper').classList.add('flex');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearImageInput() {
+            state.uploadedImageBase64 = null;
+            document.getElementById('inputImage').value = '';
+            document.getElementById('imagePreviewWrapper').classList.add('hidden');
+            document.getElementById('imagePreviewWrapper').classList.remove('flex');
+        }
+
+        function handleListingSubmit(e) {
+            e.preventDefault();
+            if (state.role === 'guest') return;
+
+            const editId = document.getElementById('editListingId').value;
+            const title = document.getElementById('inputTitle').value.trim();
+            const category = document.getElementById('inputCategory').value;
+            const condition = document.getElementById('inputCondition').value;
+            const priceRaw = document.getElementById('inputPrice').value.trim();
+            const area = document.getElementById('inputArea').value;
+            const specs = document.getElementById('inputSpecs').value.trim();
+            const description = document.getElementById('inputDescription').value.trim();
+            const phone = document.getElementById('inputPhone').value.trim();
+
+            // Kiểm tra dữ liệu đầu vào (Validation tương đương helpers.php - TC10)
+            const errors = [];
+            if (!title) errors.push('Tiêu đề tin đăng không được để trống.');
+            const priceNum = Number(priceRaw);
+            if (!priceRaw || isNaN(priceNum) || priceNum <= 0 || !Number.isInteger(priceNum)) {
+                errors.push('Giá bán phải là số nguyên dương lớn hơn 0 (VNĐ).');
+            }
+            if (!description) errors.push('Vui lòng nhập mô tả chi tiết tình trạng sản phẩm.');
+            if (!/^[0-9]{9,11}$/.test(phone)) {
+                errors.push('Số điện thoại liên hệ phải gồm từ 9 đến 11 chữ số.');
+            }
+
+            const errorBox = document.getElementById('formErrorBox');
+            const errorList = document.getElementById('formErrorList');
+
+            if (errors.length > 0) {errorList.innerHTML = errors.map(err => `<li>${err}</li>`).join('');
+                errorBox.classList.remove('hidden');
+                errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            errorBox.classList.add('hidden');
+
+            if (editId) {
+                // Cập nhật tin có sẵn -> Chuyển về trạng thái Chờ duyệt (TC14)
+                const idx = state.products.findIndex(p => p.id === Number(editId));
+                if (idx !== -1) {
+                    state.products[idx] = {
+                        ...state.products[idx],
+                        title, category, condition, price: priceNum,
+                        area, specs, description, phone,
+                        customImage: state.uploadedImageBase64 || state.products[idx].customImage,
+                        postStatus: 'pending'
+                    };
+                }
+                showToast('Đã cập nhật tin đăng! Tin đã chuyển sang trạng thái "Chờ duyệt" lại.', 'success');
+            } else {
+                // Tạo tin mới -> Trạng thái mặc định 'pending' (TC09)
+                const nextId = state.products.length > 0 ? Math.max(...state.products.map(p => p.id)) + 1 : 1;
+                const newCode = `LH${String(nextId).padStart(2, '0')}`;
+                state.products.push({
+                    id: nextId,
+                    code: newCode,
+                    category,
+                    title,
+                    specs: specs || 'Đang cập nhật thông số',
+                    condition,
+                    price: priceNum,
+                    area,
+                    seller: state.currentUser,
+                    phone,
+                    description,
+                    postStatus: 'pending',
+                    saleStatus: 'available',
+                    author: state.currentUser,
+                    customImage: state.uploadedImageBase64
+                });
+                showToast('Gửi tin thành công! Tin đang ở trạng thái "Chờ duyệt" bởi Quản trị viên.', 'success');
+            }
+
+            updatePendingBadge();
+            navigateTo('my-listings');
+        }
+
+        function cancelSubmitForm() {
+            navigateTo('my-listings');
+        }
+
+        /**
+         * 10. QUẢN LÝ TIN CỦA TÔI (UC07 - TC13, TC14, TC15, TC16, TC17)
+         */
+        function renderMyListings() {
+            document.getElementById('currentUserNameLabel').textContent = state.currentUser;
+            const myItems = [...state.products].reverse().filter(p => p.author === state.currentUser);
+            const tbody = document.getElementById('myListingsTableBody');
+            const emptyEl = document.getElementById('emptyMyListings');
+
+            if (myItems.length === 0) {
+                tbody.innerHTML = '';
+                emptyEl.classList.remove('hidden');
+                return;
+            }
+
+            emptyEl.classList.add('hidden');tbody.innerHTML = myItems.map(p => {
+                const statusInfo = getPostStatusLabel(p.postStatus);
+                const isSold = p.saleStatus === 'sold';
+
+                return `
+                    <tr class="hover:bg-slate-50/80 transition">
+                        <td class="py-3.5 px-4">
+                            <div class="font-bold text-navy-900 cursor-pointer hover:text-mint-600" onclick="openDetailModal(${p.id})">${p.title}</div>
+                            <div class="text-xs text-slate-400 font-mono mt-0.5">Mã: ${p.code} • Tình trạng: ${p.condition}</div>
+                        </td>
+                        <td class="py-3.5 px-4">
+                            <div class="text-xs font-semibold text-slate-600">${p.category}</div>
+                            <div class="font-bold text-red-600 text-sm">${formatPriceVND(p.price)}</div>
+                        </td>
+                        <td class="py-3.5 px-4">
+                            <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full ${statusInfo.cls}">
+                                ${statusInfo.text}
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-4">
+                            ${isSold
+                                ? '<span class="text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md">Đã bán</span>'
+                                : '<span class="text-xs font-bold text-mint-700 bg-mint-50 px-2.5 py-1 rounded-md">Đang bán</span>'
+                            }
+                        </td>
+                        <td class="py-3.5 px-4 text-right">
+                            <div class="inline-flex flex-wrap justify-end gap-1.5">
+                                <button onclick="openEditForm(${p.id})" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-navy-900 transition cursor-pointer">
+                                    Sửa
+                                </button>
+                                ${p.postStatus === 'publish' ? `
+                                    <button onclick="changeListingAction(${p.id}, 'hide')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-700 transition cursor-pointer">
+                                        Ẩn tin
+                                    </button>
+                                    <button onclick="changeListingAction(${p.id}, 'toggle_sold')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-sky-50 hover:bg-sky-100 text-sky-700 transition cursor-pointer">
+                                        ${isSold ? 'Bán lại' : 'Đã bán'}
+                                    </button>
+                                ` : ''}
+                                ${p.postStatus === 'draft' ? `<button onclick="changeListingAction(${p.id}, 'resubmit')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-mint-50 hover:bg-mint-100 text-mint-700 transition cursor-pointer">
+                                        Gửi duyệt lại
+                                    </button>
+                                ` : ''}
+                                <button onclick="changeListingAction(${p.id}, 'delete')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-red-50 hover:bg-red-100 text-red-600 transition cursor-pointer">
+                                    Xóa
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function changeListingAction(productId, action) {
+            const idx = state.products.findIndex(p => p.id === productId);
+            if (idx === -1) return;
+
+            const product = state.products[idx];
+            // Kiểm tra quyền sở hữu (TC17)
+            if (state.role !== 'admin' && product.author !== state.currentUser) {
+                showToast('Từ chối truy cập: Bạn chỉ được thao tác trên tin của chính mình.', 'error');
+                return;
+            }
+
+            if (action === 'hide') {
+                product.postStatus = 'draft';
+                showToast(`Đã ẩn tin "${product.title}" về trạng thái Bản nháp.`, 'warning');
+            } else if (action === 'resubmit') {
+                product.postStatus = 'pending';
+                showToast(`Đã gửi lại tin "${product.title}" để Quản trị viên duyệt.`, 'success');
+            } else if (action === 'toggle_sold') {
+                product.saleStatus = product.saleStatus === 'sold' ? 'available' : 'sold';
+                showToast(
+                    product.saleStatus === 'sold'
+                        ? `Đã đánh dấu "${product.title}" là ĐÃ BÁN.`
+                        : `Đã mở bán lại sản phẩm "${product.title}".`,
+                    'success'
+                );
+            } else if (action === 'delete') {
+                state.products.splice(idx, 1);
+                showToast(`Đã chuyển tin "${product.title}" vào thùng rác.`, 'warning');
+            }
+
+            updatePendingBadge();
+            renderMyListings();
+        }
+
+        /**
+         * 11. KHU VỰC QUẢN TRỊ VIÊN (UC08, UC10 - TC12, TC13, TC18)
+         */
+        function setAdminFilter(filterType) {
+            state.adminFilter = filterType;
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                const val = btn.getAttribute('data-admin-filter');
+                if (val === filterType) {
+                    btn.className = 'admin-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-navy-900 text-white cursor-pointer';
+                } else {btn.className = 'admin-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 cursor-pointer';
+                }
+            });
+            renderAdminView();
+        }
+
+        function renderAdminView() {
+            const total = state.products.length;
+            const published = state.products.filter(p => p.postStatus === 'publish').length;
+            const pending = state.products.filter(p => p.postStatus === 'pending').length;
+            const draft = state.products.filter(p => p.postStatus === 'draft').length;
+
+            document.getElementById('statTotal').textContent = total;
+            document.getElementById('statPublished').textContent = published;
+            document.getElementById('statPending').textContent = pending;
+            document.getElementById('statDraft').textContent = draft;
+
+            const filtered = [...state.products].reverse().filter(p => {
+                if (state.adminFilter === 'all') return true;
+                return p.postStatus === state.adminFilter;
+            });
+
+            const tbody = document.getElementById('adminTableBody');
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400 text-sm">Không có tin đăng nào trong mục này.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(p => {
+                const statusInfo = getPostStatusLabel(p.postStatus);
+                return `
+                    <tr class="hover:bg-slate-50/80 transition">
+                        <td class="py-3.5 px-4 font-mono text-xs font-bold text-slate-600">${p.code}</td>
+                        <td class="py-3.5 px-4">
+                            <div class="font-bold text-navy-900 cursor-pointer hover:text-mint-600" onclick="openDetailModal(${p.id})">${p.title}</div>
+                            <div class="text-xs text-slate-500 mt-0.5">Người bán: <strong>${p.seller}</strong> • SĐT: ${p.phone}</div>
+                        </td>
+                        <td class="py-3.5 px-4 text-xs font-semibold text-slate-600">${p.category}</td>
+                        <td class="py-3.5 px-4">
+                            <div class="font-bold text-red-600 text-xs sm:text-sm">${formatPriceVND(p.price)}</div>
+                            <div class="text-[11px] text-slate-500">${p.condition}</div>
+                        </td>
+                        <td class="py-3.5 px-4">
+                            <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full ${statusInfo.cls}">
+                                ${statusInfo.text}
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-4 text-right">
+                            <div class="inline-flex flex-wrap justify-end gap-1.5">${p.postStatus !== 'publish' ? `
+                                    <button onclick="adminModerate(${p.id}, 'publish')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-mint-500 hover:bg-mint-600 text-white shadow-xs transition cursor-pointer">
+                                        Duyệt (Publish)
+                                    </button>
+                                ` : ''}
+                                ${p.postStatus !== 'draft' ? `
+                                    <button onclick="adminModerate(${p.id}, 'draft')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-100 hover:bg-amber-200 text-amber-800 transition cursor-pointer">
+                                        Từ chối (Draft)
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function adminModerate(productId, targetStatus) {
+            const product = state.products.find(p => p.id === productId);
+            if (!product) return;
+
+            product.postStatus = targetStatus;
+            if (targetStatus === 'publish') {
+                showToast(`Đã duyệt xuất bản tin "${product.title}" lên trang công khai!`, 'success');
+            } else {
+                showToast(`Đã từ chối tin "${product.title}" và trả về Bản nháp (Draft).`, 'warning');
+            }
+            updatePendingBadge();
+            renderAdminView();
+        }
+
+        // Nhập lại 28 sản phẩm mẫu không tạo trùng lặp theo ds_code (TC18)
+        function importSampleData() {
+            let addedCount = 0;
+            const existingCodes = new Set(state.products.map(p => p.code));
+
+            INITIAL_PRODUCTS.forEach(sample => {
+                if (!existingCodes.has(sample.code)) {
+                    const nextId = state.products.length > 0 ? Math.max(...state.products.map(p => p.id)) + 1 : 1;
+                    state.products.push({ ...JSON.parse(JSON.stringify(sample)), id: nextId });
+                    addedCount++;
+                }
+            });
+
+            if (addedCount > 0) {
+                showToast(`Nhập dữ liệu mẫu thành công: Đã khôi phục ${addedCount} sản phẩm thiếu (không trùng lặp).`, 'success');
+            } else {
+                showToast('Kiểm tra trùng lặp (ds_code): Đã có đủ 28 sản phẩm mẫu, không tạo bản ghi trùng!', 'warning');
+            }
+            updatePendingBadge();
+            renderAdminView();
+        }
+
+        /**
+         * 12. KHỞI TẠO ỨNG DỤNG KHI TẢI TRANG
+         */
+        window.onload = function() {
+            switchRole('member');
+            navigateTo('home');
+        };
+    </script>
+</body>
+</html>
+
 
